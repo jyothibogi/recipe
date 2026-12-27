@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresh, easy recipes</title>
+<meta name="description" content="Seasonal, plant-forward recipes, cooking guides and weekly meal plans.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--c:#FAF8F5;--k:#222;--g:#4A6B53;--y:#E5A93B;--l:#e8e4dd}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.65 'DM Sans',sans-serif;color:var(--k);background:var(--w)}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(2rem,4.5vw,3.2rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.15rem}
+a{color:inherit;text-decoration:none}a:hover h3{color:var(--g)}
+img{width:100%;display:block;object-fit:cover;background:#dfe5da}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+section{padding:52px 0}.cream{background:var(--c)}.center{text-align:center}
+.head{text-align:center;margin-bottom:30px}
+.tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--g);font-weight:700}
+.btn{display:inline-block;border:1px solid var(--g);background:var(--g);color:#fff;padding:10px 22px;font:700 .75rem 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn.line{background:#fff;color:var(--g)}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--l)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:8px;gap:12px}
+.top>*{flex:1}.top .logo{font:600 1.7rem Lora;text-align:center;flex:2}
+.top input{max-width:220px;width:100%}.top div:last-child{text-align:right}
+nav{display:flex;justify-content:center;gap:26px;padding:8px;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+nav a.on{color:var(--g);border-bottom:2px solid var(--y)}
+details{position:relative}summary{cursor:pointer}
+details div{position:absolute;right:0;background:#fff;border:1px solid var(--l);padding:10px 20px;display:grid;gap:10px;white-space:nowrap}
+#burger{display:none}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #cfc9bf;background:#fff}
+.grid{display:grid;gap:30px 22px;grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;text-align:center}.card img{aspect-ratio:1;margin-bottom:12px}
+.time{font-size:.72rem;letter-spacing:.1em;color:#666}
+.save{position:absolute;top:10px;right:10px;background:#fff;border:0;padding:5px 11px;font:700 .7rem 'DM Sans';cursor:pointer}
+.save.on{background:var(--y)}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center}
+.hero>img{height:560px}
+.feature{background:#fff;margin-left:-90px;padding:40px;position:relative;border-top:4px solid var(--y);box-shadow:0 12px 40px #0001}
+.cats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap}.cats a{text-align:center;width:110px}
+.cats img{aspect-ratio:1;border-radius:50%;margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.split img{aspect-ratio:4/3}
+.strip{display:grid;grid-template-columns:repeat(8,1fr)}.strip img{aspect-ratio:1}
+.press{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;font:italic 500 1.3rem Lora;color:#999}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pills button{border:1px solid var(--l);background:#fff;padding:6px 15px;border-radius:30px;cursor:pointer;font:inherit;font-size:.85rem}
+.pills button.on{background:var(--g);color:#fff}
+.narrow{max-width:760px}.narrow>img{aspect-ratio:3/2;margin:22px 0}
+.box{background:var(--c);padding:30px;margin:28px 0;border:1px solid var(--l)}
+.check label{display:block;padding:6px 0;border-bottom:1px solid var(--l)}.check input:checked+span{text-decoration:line-through;color:#888}
+ol li{margin:0 0 14px 4px}ul{padding-left:20px}
+form.stack{display:grid;gap:12px}
+footer{background:var(--c);padding:48px 0 24px}footer .grid a{display:block;font-size:.9rem;padding:3px 0}
+@media(max-width:800px){
+.grid,.g4{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+.hero,.split{grid-template-columns:1fr}.hero>img{height:360px}.feature{margin:-50px 16px 0;padding:24px}
+.strip{grid-template-columns:repeat(4,1fr)}
+#burger{display:block;background:none;border:0;font:700 .75rem 'DM Sans';text-align:left;cursor:pointer}
+.top .sub{display:none}.top{flex-wrap:wrap}.top input{font-size:.85rem}.top .logo{font-size:1.25rem}
+nav{display:none;flex-direction:column;align-items:center;gap:14px}nav.open{display:flex}details div{position:static}
+}
+@media print{header,footer,.btn,.save,.noprint{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div><button id="burger" aria-label="Open menu">MENU</button><input id="q" type="search" placeholder="Search an ingredient" aria-label="Search recipes"></div>
+  <a class="logo" href="#home" data-brand></a>
+  <div><a class="btn sub" href="#contact">Subscribe</a></div>
+ </div>
+ <nav aria-label="Main"></nav>
+</header>
+<main id="app"></main>
+<footer><div class="wrap">
+ <div class="grid g4" id="foot"></div>
+ <p class="center time" style="margin-top:34px">© 2026 <span data-brand></span>. Instagram / Pinterest / YouTube links to be added.</p>
+</div></footer>
+<script>
+// PUT YOUR WEBSITE NAME AND YOUR NAME HERE
+const BRAND="Your Brand Name", AUTHOR="Your Name";
+
+const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const P={bowl:'1512621776951-a57141f2eefd',buddha:'1546069901-ba9599a7e63c',pancake:'1567620905732-2d1ec7ab7445',pizza:'1565299624946-b28f40a0ae38',cake:'1565958011703-44f9829ba187',toast:'1482049016688-2d3e1b311543',french:'1484723091739-30a097e8f929',pasta:'1473093295043-cdd812d0e601',salad:'1540189549336-e6e99c3679fe',soup:'1547592180-85f173990554',soup2:'1476718406336-bb5a9690ee2a',smoothie:'1505252585461-04db1eb84625',drink:'1544145945-f90425340c7e',spread:'1498837167922-ddd27525d352',flat:'1490645935967-10de6ba17061',cook:'1556910103-1c02745aae4d',prep:'1466637574441-749b8f19452f'};
+
+// name, meal, diets, prep, cook, servings, photo, ingredients, steps, storage
+const R=[
+['Rainbow Veggie Grain Bowls','Lunch','Vegetarian,Vegan,Gluten-Free',15,15,4,'bowl','1 cup quinoa;2 cups water;1 can chickpeas, drained;2 carrots, ribboned;1 avocado, sliced;2 cups greens;3 tbsp tahini;1 lemon','Rinse quinoa, then simmer covered in the water for 15 minutes.;Whisk tahini with lemon juice, a pinch of salt and water until pourable.;Divide quinoa, chickpeas and vegetables among bowls.;Drizzle with dressing and serve.','Refrigerate parts separately for up to 4 days. Slice avocado fresh.'],
+['Fluffy Lemon Pancakes','Breakfast','Vegetarian',10,15,4,'pancake','1 1/2 cups flour;2 tsp baking powder;1 tbsp sugar;1/4 tsp salt;1 egg;1 1/4 cups milk;2 tbsp melted butter;Zest of 1 lemon','Whisk the dry ingredients.;Add egg, milk, butter and zest; stir until just combined.;Cook 1/4 cup portions on a greased skillet over medium heat until bubbles form.;Flip and cook until golden and set.','Freeze cooled pancakes for up to 2 months.'],
+['Lemon Herb Pasta','Dinner','Vegetarian,Vegan',5,20,4,'pasta','12 oz dried egg-free pasta;3 tbsp olive oil;2 garlic cloves;1 pint cherry tomatoes;1 lemon;1 cup basil;Salt and pepper','Boil pasta in salted water; reserve 1 cup cooking water.;Warm oil, garlic and tomatoes until the tomatoes burst.;Toss in pasta, lemon zest, juice and a splash of pasta water.;Fold in basil and season.','Keeps 3 days chilled. Loosen with water when reheating.'],
+['Crispy Egg Toast','Breakfast','Vegetarian,Quick',5,8,2,'toast','2 thick slices bread;2 eggs;1 tbsp olive oil;1 avocado;Chili flakes;Lemon wedge','Toast the bread.;Fry eggs in oil until the edges crisp and whites set.;Mash avocado with lemon and salt.;Spread on toast, top with egg and chili.','Best eaten right away.'],
+['Summer Market Salad','Lunch','Vegetarian,Gluten-Free',20,0,4,'salad','6 cups mixed greens;2 cups tomatoes;1 cucumber;1/2 cup feta;3 tbsp olive oil;1 tbsp lemon juice','Chop the tomatoes and cucumber.;Whisk oil, lemon and salt.;Toss greens and vegetables with dressing.;Top with feta.','Store undressed for up to 2 days.'],
+['Golden Vegetable Soup','Dinner','Vegetarian,Vegan,Gluten-Free',15,30,6,'soup','1 onion;3 carrots;2 celery stalks;2 potatoes;6 cups gluten-free vegetable broth;1 tsp turmeric;2 tbsp olive oil','Cook onion, carrots and celery in oil for 8 minutes.;Add turmeric and stir for 1 minute.;Add potatoes and broth; simmer 20 minutes until tender.;Season and serve.','Refrigerate 4 days or freeze 3 months.'],
+['Creamy Tomato Soup','Lunch','Vegetarian,Vegan,Gluten-Free',5,25,4,'soup2','1 onion;2 garlic cloves;2 tbsp olive oil;1 can (28 oz) tomatoes;2 cups gluten-free vegetable broth;1/2 cup coconut milk','Soften onion and garlic in oil.;Add tomatoes and broth; simmer 20 minutes.;Blend carefully until smooth.;Stir in coconut milk and season.','Freezes well for 3 months.'],
+['Berry Celebration Cake','Desserts','Vegetarian',20,35,8,'cake','1 3/4 cups flour;2 tsp baking powder;1/2 tsp salt;3/4 cup sugar;1/2 cup soft butter;2 eggs;3/4 cup milk;2 cups berries','Heat oven to 350°F / 175°C and grease an 8-inch pan.;Cream butter and sugar; beat in eggs.;Fold in flour, baking powder and salt, alternating with milk.;Pour into pan, add half the berries and bake about 35 minutes, until a skewer comes out clean.;Cool and top with remaining berries.','Cover and keep 2 days at room temperature.'],
+['Cinnamon French Toast','Breakfast','Vegetarian,Quick',10,10,4,'french','8 slices day-old bread;3 eggs;3/4 cup milk;1 tsp cinnamon;1 tsp vanilla;2 tbsp butter','Whisk eggs, milk, cinnamon and vanilla.;Dip bread on both sides.;Cook in butter over medium heat until golden and cooked through.','Freeze for 1 month and reheat in a toaster.'],
+['Strawberry Banana Smoothie','Drinks','Vegetarian,Vegan,Gluten-Free',5,0,2,'smoothie','2 cups frozen strawberries;1 banana;1 1/2 cups almond milk;1 tbsp chia seeds','Add everything to a blender.;Blend until smooth, adding milk if thick.','Drink fresh, or freeze in ice pop molds.'],
+['Citrus Mint Cooler','Drinks','Vegetarian,Vegan,Gluten-Free',10,0,4,'drink','2 oranges;2 lemons;1/4 cup maple syrup;1 handful mint;3 cups sparkling water;Ice','Juice the citrus.;Muddle mint with maple syrup.;Stir in juice, add ice and top with sparkling water.','Keep the juice base chilled for 2 days.'],
+['Garden Veggie Pizza','Dinner','Vegetarian',15,14,4,'pizza','1 lb pizza dough;1/2 cup tomato sauce;8 oz mozzarella;1 bell pepper;1/2 red onion;Basil','Heat oven to 475°F / 245°C with a sheet pan inside.;Stretch dough on parchment.;Add sauce, cheese and vegetables.;Bake 12 to 14 minutes, then top with basil.','Chill leftovers up to 3 days; reheat in a skillet.']
+].map((a,i)=>{const[n,meal,d,prep,cook,serv,ph,ing,st,keep]=a,diet=d.split(',').filter(x=>x!='Quick');if(prep+cook<=30)diet.push('Quick 30-Min');return{i,n,meal,diet,prep,cook,serv,ph,t:prep+cook,ing:ing.split(';'),st:st.split(';'),keep}});
+
+const PAGES=[['home','Home'],['recipes','Recipes'],['recipe','Featured Recipe'],['collections','Seasonal'],['guides','Guides'],['plans','Meal Plans'],['box','Recipe Box'],['shop','Shop'],['about','About'],['contact','Contact']];
+let saved=new Set(),F={meal:'',diet:'',time:''},query='';
+try{saved=new Set(JSON.parse(localStorage.box||'[]'))}catch(e){}
+const $=s=>document.querySelector(s);
+const card=r=>`<article class="card"><a href="#recipe-${r.i}"><img loading="lazy" src="${U(P[r.ph],600)}" alt="${r.n}"><p class="tag">${r.meal}${r.diet[0]?' / '+r.diet[r.diet.length>2?2:0]:''}</p><h3>${r.n}</h3><p class="time">${r.t} MIN.</p></a><button class="save ${saved.has(r.i)?'on':''}" data-save="${r.i}">${saved.has(r.i)?'Saved':'Save'}</button></article>`;
+const grid=(a,c='')=>`<div class="grid ${c}">${a.map(card).join('')}</div>`;
+const sec=(title,body,cls='')=>`<section class="${cls}"><div class="wrap"><div class="head"><h2>${title}</h2></div>${body}</div></section>`;
+const intro=(h,p)=>`<section class="cream center"><div class="wrap"><h1>${h}</h1><p>${p}</p></div></section>`;
+const signup=()=>`<form class="signup" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px"><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn">Send me the recipes</button></form>`;
+const news=()=>{const s=`<div class="strip">${R.slice(0,8).map(r=>`<img loading="lazy" src="${U(P[r.ph],300)}" alt="${r.n}">`).join('')}</div>`;return s+`<section class="cream center"><div class="wrap"><p class="tag">Start Here</p><h2>Get Our Top 10 Recipes</h2><p>Join the list for easy seasonal cooking in your inbox.</p>${signup()}</div></section>`};
+
+const V={
+home:()=>`<section style="padding-top:24px"><div class="wrap hero"><img src="${U(P.spread,1400)}" alt="Overhead spread of fresh vegetables and food"><div class="feature"><p class="tag">Featured Recipe</p><h1>${R[0].n}</h1><p style="margin:12px 0 20px">Crunchy vegetables, fluffy quinoa and a lemony tahini drizzle, ready in ${R[0].t} minutes.</p><a class="btn" href="#recipe-0">Get the Recipe ›</a></div></div></section>
+<div class="wrap cats">${[['Breakfast',1],['Lunch',4],['Dinner',2],['Desserts',7],['Drinks',9]].map(([m,i])=>`<a href="#recipes" data-meal="${m}"><img src="${U(P[R[i].ph],250)}" alt="${m}"><span class="tag">${m}</span></a>`).join('')}</div>
+${sec('The Latest',grid(R.slice(0,6)))}${sec('Seasonal Favorites',grid([R[4],R[5],R[6],R[10]],'g4'),'cream')}
+<section><div class="wrap split"><img src="${U(P.cook,900)}" alt="Cooking together in a bright kitchen"><div><h2>Fresh, easy recipes for every day</h2><p style="margin:14px 0">Hi, I'm ${AUTHOR}. I cook with what's in season and ingredients you can actually find. These are the dishes I make at my own table.</p><a class="btn line" href="#about">More about me</a></div></div></section>
+${sec('Popular Recipes',grid([R[1],R[2],R[11],R[7]],'g4'))}${news()}
+${sec('As Featured On','<div class="wrap press"><span>Press Logo One</span><span>Press Logo Two</span><span>Press Logo Three</span><span>Press Logo Four</span></div>')}
+<section class="cream center"><h2>What are you cooking today?</h2><p style="margin-top:16px"><a class="btn" href="#recipes">Explore all recipes</a></p></section>`,
+recipes:()=>intro('All Recipes','Search by ingredient, or filter by meal, diet and time.')+`<section><div class="wrap">${[['meal',['Breakfast','Lunch','Dinner','Desserts','Drinks']],['diet',['Vegetarian','Vegan','Gluten-Free','Quick 30-Min']],['time',['15','45']]].map(([k,a])=>`<div class="pills">${a.map(v=>`<button data-f="${k}" data-v="${v}" class="${F[k]==v?'on':''}">${k=='time'?'Under '+v+' min':v}</button>`).join('')}</div>`).join('')}<div id="results" aria-live="polite"></div></div></section>`,
+recipe:(i)=>{const r=R[i]||R[0];return`<article class="wrap narrow" style="padding-top:40px;padding-bottom:40px"><p class="tag">${r.meal} / ${r.diet.join(' / ')}</p><h1>${r.n}</h1><p class="time">PREP ${r.prep} MIN. | COOK ${r.cook} MIN. | SERVES ${r.serv}</p><p style="margin-top:14px"><button class="btn" data-jump>Jump to recipe</button> <button class="btn line" data-save="${r.i}">${saved.has(r.i)?'Saved to Recipe Box':'Save to Recipe Box'}</button></p><img src="${U(P[r.ph],1200)}" alt="${r.n}"><h2>Why you'll love it</h2><p>Simple ingredients, clear steps and plenty of fresh flavor. Taste as you go, and adjust salt and lemon at the end.</p>
+<div class="box" id="card"><h2>${r.n}</h2><h3 style="margin:16px 0 6px">Ingredients</h3><div class="check">${r.ing.map(x=>`<label><input type="checkbox"> <span>${x}</span></label>`).join('')}</div><h3 style="margin:22px 0 10px">Instructions</h3><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Storage</h3><p>${r.keep}</p><p class="time" style="margin-top:14px">Check packaged ingredient labels for allergens and dietary suitability.</p></div></article>${sec('You might also like',grid(R.filter(x=>x!=r&&x.meal==r.meal).concat(R.filter(x=>x.meal!=r.meal)).slice(0,3)),'cream')}`},
+collections:()=>intro('Seasonal & Holiday Collections','Themed roundups for the way you cook right now.')+[['30-Minute Weeknight Dinners & Lunches',[0,2,3]],['Fresh Summer Salads & Sips',[4,9,10]],['Cozy Autumn Soups',[5,6,0]],['Festive Baking & Brunch',[7,1,8]]].map(([t,a],n)=>sec(t,grid(a.map(i=>R[i])),n%2?'cream':'')).join(''),
+guides:()=>intro('Ingredient & Cooking Guides','Cooking With Vegetables and Plant-Based Basics.')+[['How to Roast Vegetables','spread','Cut into even pieces, dry well, and toss with oil and salt. Roast at 425°F / 220°C on an uncrowded pan, turning once, 20 to 40 minutes.'],['How to Cook Grains','buddha','Rinse first. Quinoa: 1 cup to 2 cups water, about 15 minutes. White rice: 1 to 2 cups, about 18 minutes. Rest covered for 5 minutes.'],['How to Build Flavor','prep','Season in layers. Cook aromatics gently, add salt early, then finish with acid, fresh herbs and something crunchy.'],['Plant-Based Basics','flat','Build a meal from a grain, a bean or tofu, two vegetables and a sauce. Keep lentils, chickpeas and tahini on hand.']].map(([t,p,x],n)=>`<section class="${n%2?'cream':''}"><div class="wrap split"><img loading="lazy" src="${U(P[p],900)}" alt="${t}"><div><h2>${t}</h2><p>${x}</p></div></div></section>`).join(''),
+plans:()=>{const w=[['Monday',0],['Tuesday',5],['Wednesday',2],['Thursday',6],['Friday',11]];return intro('Meal Plans & Prep','A five-night vegetarian plan.')+sec('This Week',`<div class="grid">${w.map(([d,i])=>`<div><p class="tag center">${d}</p>${card(R[i])}</div>`).join('')}</div>`)+`<section class="cream"><div class="wrap split"><div><h2>Make ahead</h2><ul><li>Sunday: cook the quinoa and whisk the dressing.</li><li>Chop onions, carrots and celery for Tuesday.</li><li>Freeze Thursday's soup if making it more than 3 days ahead.</li></ul></div><div class="box"><h3>Grocery list</h3>${w.map(([d,i])=>`<p class="tag" style="margin-top:14px">${R[i].n}</p><p>${R[i].ing.join(', ')}</p>`).join('')}<p style="margin-top:16px"><button class="btn" data-list="${w.map(x=>x[1])}">Download list</button> <button class="btn line" onclick="print()">Print</button></p></div></div></section>`},
+box:()=>intro('My Recipe Box','Your saved recipes.')+`<section><div class="wrap center">${saved.size?grid(R.filter(r=>saved.has(r.i))):'<h2>Your box is empty</h2><p>Tap Save on any recipe to keep it here.</p><p style="margin-top:16px"><a class="btn" href="#recipes">Browse recipes</a></p>'}</div></section>`,
+shop:()=>intro('Cookbook & Shop','My cookbook and the tools I reach for.')+`<section><div class="wrap split"><img src="${U(P.flat,900)}" alt="Food styled for the cookbook"><div><p class="tag">Cookbook, coming soon</p><h2>The Everyday Seasonal Table</h2><h3 style="margin-top:14px">What's inside</h3><ul><li>Recipes arranged by season</li><li>Pantry and prep guides</li><li>Plant-forward weeknight dinners</li></ul><p style="margin-top:18px"><a class="btn" href="#contact">Ask about preorders</a> <a class="btn line" href="#recipe-0">Preview a recipe</a></p></div></div></section>`+sec('Kitchen Essentials',`<div class="grid">${[['prep',"Chef's knife",'A comfortable 8-inch blade handles most prep.'],['soup','Heavy soup pot','Even heat for soups, grains and sauces.'],['cook','Sheet pans','Two pans give vegetables room to brown.']].map(([p,n,d])=>`<article class="card"><img src="${U(P[p],600)}" alt="${n} in the kitchen"><h3>${n}</h3><p>${d}</p></article>`).join('')}</div>`,'cream'),
+about:()=>intro('About '+AUTHOR,'Whole, seasonal, approachable food.')+`<section><div class="wrap split"><img src="${U(P.cook,900)}" alt="Cooking in a bright kitchen"><div><h2>My story</h2><p>Replace this with your own story: who taught you to cook, what you love to make and why you started this site.</p><h2 style="margin-top:22px">Food philosophy</h2><p>Start with good produce, keep the steps simple and make room for everyone at the table.</p></div></div></section><section class="cream"><div class="wrap narrow"><h2>Kitchen FAQ</h2>${[['Can I swap ingredients?','Usually. Choose something with a similar texture and cooking time.'],['Are your recipes vegetarian?','Yes, every recipe here is vegetarian.'],['Where can I follow along?','Instagram, Pinterest and YouTube links will appear here.']].map(([q,a])=>`<details class="box" style="margin:10px 0;padding:16px"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`,
+contact:()=>intro('Contact & Collaborate','Reader questions, partnerships and press.')+`<section><div class="wrap narrow"><form class="stack contact"><label>Name<br><input required style="width:100%"></label><label>Email<br><input type="email" required style="width:100%"></label><label>Subject<br><select style="width:100%"><option>Reader Question</option><option>Brand Partnership</option><option>Press</option></select></label><label>Message<br><textarea rows="5" required style="width:100%"></textarea></label><button class="btn">Send message</button></form><p class="center" style="margin-top:20px">Follow: Instagram / Pinterest / YouTube</p></div></section>`+news()
+};
+
+function filter(){const el=$('#results');if(!el)return;const q=query.toLowerCase();const a=R.filter(r=>(!F.meal||r.meal==F.meal)&&(!F.diet||r.diet.includes(F.diet))&&(!F.time||r.t<=+F.time)&&(r.n+r.ing).toLowerCase().includes(q));el.innerHTML=a.length?grid(a):'<p class="center">No recipes match. Clear a filter or try another ingredient.</p>'}
+function render(top=true){
+ const [p,i]=(location.hash.slice(1)||'home').split('-'),k=V[p]?p:'home';
+ $('#app').innerHTML=V[k](+i||0);filter();
+ const L=([h,n])=>`<a href="#${h}" class="${h==k?'on':''}">${n}</a>`;
+ $('nav').innerHTML=PAGES.slice(0,6).map(L).join('')+`<details><summary>More</summary><div>${PAGES.slice(6).map(L).join('')}</div></details>`;
+ document.title=(PAGES.find(x=>x[0]==k)[1])+' | '+BRAND;
+ $('#ld')?.remove();
+ if(k=='recipe'){const r=R[+i||0]||R[0],s=document.createElement('script');s.type='application/ld+json';s.id='ld';s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Recipe',name:r.n,image:U(P[r.ph]),author:{'@type':'Person',name:AUTHOR},prepTime:`PT${r.prep}M`,cookTime:`PT${r.cook}M`,recipeYield:r.serv+' servings',recipeIngredient:r.ing,recipeInstructions:r.st.map(text=>({'@type':'HowToStep',text}))});document.head.append(s)}
+ if(top)scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.save!==undefined){const i=+d.save;saved.has(i)?saved.delete(i):saved.add(i);try{localStorage.box=JSON.stringify([...saved])}catch(x){}const y=scrollY;render(false);scrollTo(0,y)}
+ if(d.f){F[d.f]=F[d.f]==d.v?'':d.v;document.querySelectorAll(`[data-f="${d.f}"]`).forEach(b=>b.classList.toggle('on',F[d.f]==b.dataset.v));filter()}
+ if(d.meal){F={meal:d.meal,diet:'',time:''};query=$('#q').value=''}
+ if(d.jump!==undefined)$('#card').scrollIntoView({behavior:'smooth'});
+ if(d.list){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.list.split(',').map(i=>R[i].n+'\n- '+R[i].ing.join('\n- ')).join('\n\n')]));a.download='grocery-list.txt';a.click()}
+ if(t.id=='burger')$('nav').classList.toggle('open');
+ if(t.closest('nav')&&t.tagName=='A')$('nav').classList.remove('open');
+});
+document.addEventListener('submit',e=>{e.preventDefault();e.target.outerHTML='<p class="box center" role="status">Thank you. This is a preview, so nothing was sent. Connect a form service before launch.</p>'});
+$('#q').addEventListener('input',e=>{query=e.target.value;if(!location.hash.startsWith('#recipes'))location.hash='recipes';else filter()});
+document.querySelectorAll('[data-brand]').forEach(x=>x.textContent=BRAND);
+$('#foot').innerHTML=[['Top Recipes',[0,1,2,7]],['Cooking With Vegetables',[4,5,6,11]],['Plant-Based Basics',[0,2,9,10]]].map(([h,a])=>`<div><h3>${h}</h3>${a.map(i=>`<a href="#recipe-${i}">${R[i].n}</a>`).join('')}</div>`).join('')+`<div><h3>Quick Links</h3>${PAGES.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('')}</div>`;
+addEventListener('hashchange',()=>render());render();
+</script>
+</body>
+</html>
