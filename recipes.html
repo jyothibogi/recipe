@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes</title>
+<meta name="description" content="Recipes: seasonal, easy recipes.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="recipes">
+<header id="header"></header>
+<main>
+<section class="cream center"><div class="wrap"><h1>All Recipes</h1><p>Search by ingredient, or filter by meal, diet and time.</p></div></section>
+
+<section><div class="wrap"><div class="pills"><button data-f="meal" data-v="Breakfast">Breakfast</button><button data-f="meal" data-v="Lunch">Lunch</button><button data-f="meal" data-v="Dinner">Dinner</button><button data-f="meal" data-v="Desserts">Desserts</button><button data-f="meal" data-v="Drinks">Drinks</button></div><div class="pills"><button data-f="diet" data-v="Vegetarian">Vegetarian</button><button data-f="diet" data-v="Vegan">Vegan</button><button data-f="diet" data-v="Gluten-Free">Gluten-Free</button><button data-f="diet" data-v="Quick 30-Min">Quick 30-Min</button></div><div class="pills"><button data-f="time" data-v="15">Under 15 min</button><button data-f="time" data-v="45">Under 45 min</button></div><div id="results" aria-live="polite"></div></div></section>
+
+</main>
+<footer id="footer"></footer>
+<script src="js/recipes.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
