@@ -1,0 +1,54 @@
+:root{--w:#fff;--c:#FAF8F5;--k:#222;--g:#4A6B53;--y:#E5A93B;--l:#e8e4dd}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.65 'DM Sans',sans-serif;color:var(--k);background:var(--w)}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(2rem,4.5vw,3.2rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.15rem}
+a{color:inherit;text-decoration:none}a:hover h3{color:var(--g)}
+img{width:100%;display:block;object-fit:cover;background:#dfe5da}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+section{padding:52px 0}.cream{background:var(--c)}.center{text-align:center}
+.head{text-align:center;margin-bottom:30px}
+.tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--g);font-weight:700}
+.btn{display:inline-block;border:1px solid var(--g);background:var(--g);color:#fff;padding:10px 22px;font:700 .75rem 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn.line{background:#fff;color:var(--g)}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--l)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:8px;gap:12px}
+.top>*{flex:1}.top .logo{font:600 1.7rem Lora;text-align:center;flex:2}
+.top input{max-width:220px;width:100%}.top div:last-child{text-align:right}
+nav{display:flex;justify-content:center;gap:26px;padding:8px;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+nav a.on{color:var(--g);border-bottom:2px solid var(--y)}
+details{position:relative}summary{cursor:pointer}
+details div{position:absolute;right:0;background:#fff;border:1px solid var(--l);padding:10px 20px;display:grid;gap:10px;white-space:nowrap}
+#burger{display:none}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #cfc9bf;background:#fff}
+.grid{display:grid;gap:30px 22px;grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;text-align:center}.card img{aspect-ratio:1;margin-bottom:12px}
+.time{font-size:.72rem;letter-spacing:.1em;color:#666}
+.save{position:absolute;top:10px;right:10px;background:#fff;border:0;padding:5px 11px;font:700 .7rem 'DM Sans';cursor:pointer}
+.save.on{background:var(--y)}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center}
+.hero>img{height:560px}
+.feature{background:#fff;margin-left:-90px;padding:40px;position:relative;border-top:4px solid var(--y);box-shadow:0 12px 40px #0001}
+.cats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap}.cats a{text-align:center;width:110px}
+.cats img{aspect-ratio:1;border-radius:50%;margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.split img{aspect-ratio:4/3}
+.strip{display:grid;grid-template-columns:repeat(8,1fr)}.strip img{aspect-ratio:1}
+.press{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;font:italic 500 1.3rem Lora;color:#999}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pills button{border:1px solid var(--l);background:#fff;padding:6px 15px;border-radius:30px;cursor:pointer;font:inherit;font-size:.85rem}
+.pills button.on{background:var(--g);color:#fff}
+.narrow{max-width:760px}.narrow>img{aspect-ratio:3/2;margin:22px 0}
+.box{background:var(--c);padding:30px;margin:28px 0;border:1px solid var(--l)}
+.check label{display:block;padding:6px 0;border-bottom:1px solid var(--l)}.check input:checked+span{text-decoration:line-through;color:#888}
+ol li{margin:0 0 14px 4px}ul{padding-left:20px}
+form.stack{display:grid;gap:12px}
+footer{background:var(--c);padding:48px 0 24px}footer .grid a{display:block;font-size:.9rem;padding:3px 0}
+@media(max-width:800px){
+.grid,.g4{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+.hero,.split{grid-template-columns:1fr}.hero>img{height:360px}.feature{margin:-50px 16px 0;padding:24px}
+.strip{grid-template-columns:repeat(4,1fr)}
+#burger{display:block;background:none;border:0;font:700 .75rem 'DM Sans';text-align:left;cursor:pointer}
+.top .sub{display:none}.top{flex-wrap:wrap}.top input{font-size:.85rem}.top .logo{font-size:1.25rem}
+nav{display:none;flex-direction:column;align-items:center;gap:14px}nav.open{display:flex}details div{position:static}
+}
+@media print{header,footer,.btn,.save,.noprint{display:none}}
